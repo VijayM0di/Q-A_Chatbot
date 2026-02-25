@@ -1,0 +1,43 @@
+# ─── Web Framework ────────────────────────────────────────────────────────────
+fastapi
+uvicorn[standard]
+python-multipart
+
+# ─── Config & Validation ──────────────────────────────────────────────────────
+pydantic
+pydantic-settings
+python-dotenv
+
+# ─── PDF Extraction ───────────────────────────────────────────────────────────
+pdfplumber      # Primary: better table/layout handling
+PyPDF2           # Fallback
+pymupdf         # Fastest, best for scanned docs (fitz)
+
+# ─── HuggingFace Stack ────────────────────────────────────────────────────────
+transformers
+huggingface-hub
+sentence-transformers   # For MedEmbed + PubMedBERT embeddings
+tokenizers
+accelerate          # Required for model device placement
+einops                  # Required by some medical models
+
+# ─── Vector Stores ────────────────────────────────────────────────────────────
+faiss-cpu       # Primary vector store (swap to faiss-gpu for GPU)
+chromadb  # Alternative persistent store
+
+# ─── Reranking ────────────────────────────────────────────────────────────────
+# cross-encoder via sentence-transformers (already included above)
+
+# ─── Numerical ────────────────────────────────────────────────────────────────
+numpy
+scipy
+
+# ─── Logging & Utilities ──────────────────────────────────────────────────────
+loguru==0.7.2
+httpx==0.27.0
+tqdm==4.66.4
+
+# ─── Testing ──────────────────────────────────────────────────────────────────
+pytest==8.2.2
+pytest-asyncio==0.23.7
+httpx==0.27.0    # for TestClient
